@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Verifikasi OTP | Eduvora</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/responsive.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <a class="brand" href="../../index.html">
+            <b>Eduvora</b>
+            <small>LES PRIVAT</small>
+        </a>
+
+        <nav>
+            <a href="../../index.html">Beranda</a>
+            <a href="../parent/search.html">Cari Guru</a>
+            <a class="btn btn-outline btn-small" href="login.html">
+                Masuk
+            </a>
+        </nav>
+
+    </header>
+
+
+    <main class="auth-shell">
+
+        <section class="auth-card stack center">
+
+            <span class="eyebrow">VERIFIKASI EMAIL</span>
+
+            <h1 style="font-size:28px">
+                Masukkan kode
+            </h1>
+
+            <p class="muted small">
+                Masukkan kode OTP demo untuk melanjutkan.
+            </p>
+
+            <p class="small muted" id="otp-email"></p>
+
+            <form data-verify-form class="stack">
+
+                <div class="otp-inputs">
+
+                    <input maxlength="1" inputmode="numeric" aria-label="Digit 1" required>
+                    <input maxlength="1" inputmode="numeric" aria-label="Digit 2" required>
+                    <input maxlength="1" inputmode="numeric" aria-label="Digit 3" required>
+                    <input maxlength="1" inputmode="numeric" aria-label="Digit 4" required>
+                    <input maxlength="1" inputmode="numeric" aria-label="Digit 5" required>
+                    <input maxlength="1" inputmode="numeric" aria-label="Digit 6" required>
+
+                </div>
+
+                <p class="small muted">
+                    Kode OTP demo: <b>123456</b>
+                </p>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary btn-block"
+                >
+                    Verifikasi dan Masuk
+                </button>
+
+            </form>
+
+            <p class="small muted">
+                Tidak menerima kode?
+                <button
+                    type="button"
+                    class="btn btn-soft btn-small"
+                    id="resend-demo-otp"
+                >
+                    Tampilkan kode lagi
+                </button>
+            </p>
+
+            <a class="small" href="login.html">
+                Ganti email
+            </a>
+
+        </section>
+
+    </main>
+
+    <script src="../../assets/js/app.js"></script>
+
+</body>
+</html>
