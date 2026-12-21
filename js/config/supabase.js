@@ -1,16 +1,25 @@
 
-// ==========================================
-// EDUVORA - SUPABASE CONFIGURATION
-// ==========================================
+/* ==========================================
+   EDUVORA - SUPABASE CONFIG
+========================================== */
 
-const SUPABASE_URL =
-    "https://bpwsmtbrgbqzkzlieipf.supabase.co";
+(() => {
+    "use strict";
 
-const SUPABASE_PUBLISHABLE_KEY =
-    "sb_publishable_G_P1gvRbLzW1TjZ2Qm2AIQ_A_QZSLeR";
+    const SUPABASE_URL = "https://bpwsmtbrgbqzkzlieipf.supabase.co";
 
-// Membuat koneksi Supabase
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-);
+    const SUPABASE_PUBLISHABLE_KEY =
+        "sb_publishable_G_P1gvRbLzW1TjZ2Qm2AIQ_A_QZSLeR";
+
+    if (!window.supabase) {
+        console.error("Supabase SDK belum dimuat.");
+        return;
+    }
+
+    window.supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+    );
+
+    console.info("Eduvora: Supabase berhasil diinisialisasi.");
+})();
