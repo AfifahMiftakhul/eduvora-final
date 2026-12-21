@@ -1,1 +1,47 @@
-document.addEventListener('DOMContentLoaded',()=>{const raw=localStorage.getItem('eduvora_demo_request');if(!raw)return;try{const r=JSON.parse(raw);const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);document.querySelectorAll('[data-request-parent]').forEach(e=>e.textContent=r.parentName||'Orang Tua');document.querySelectorAll('[data-request-teacher]').forEach(e=>e.textContent=r.teacher||'Guru pilihan');document.querySelectorAll('[data-request-total]').forEach(e=>e.textContent=fmt(r.total||0));document.querySelectorAll('[data-success-price]').forEach(e=>e.textContent=fmt(r.price||0));document.querySelectorAll('[data-success-total]').forEach(e=>e.textContent=fmt(r.total||0));}catch(e){}});
+
+document.addEventListener("DOMContentLoaded", async () => {
+    const user = window.EduvoraAuth.currentUser();
+    if (!user) return;
+
+    const money = n => new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+    }).format(Number(n) || 0);
+
+    function set(selector, value) {
+        document.querySelectorAll(selector).forEach(el => {
+            el.textContent = value ?? "-";
+        });
+    }
+
+    try {
+        const latest = JSON.parse(
+            sessionStorage.getItem("eduvora_latest_request") || "null"
+        );
+
+        if (latest) {
+            set("[data-request-total]", money(latest.total_amount || 0));
+            set("[data-request-parent]", user.email);
+            set("[data-request-teacher]", "Guru pilihan");
+            set("[data-request-status]", latest.status);
+        }
+
+        if (user.mode === "supabase") {
+            const requests = await window.EduvoraRequestService
+                .getForParent(user.id);
+
+            const current = requests[0];
+
+            if (current) {
+                set("[data-request-status]", current.status);
+                set("[data-request-teacher]",
+                    current.teacher_profiles?.profiles?.full_name || "-");
+                set("[data-request-total]",
+                    money(current.payments?.[0]?.total_amount || 0));
+            }
+        }
+    } catch (error) {
+        console.error("Gagal memuat status:", error);
+    }
+});

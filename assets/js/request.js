@@ -1,1 +1,65 @@
-document.addEventListener('DOMContentLoaded',()=>{const form=document.querySelector('[data-request-form]');if(!form)return;const t=JSON.parse(localStorage.getItem('eduvora_selected_teacher')||'null')||{name:'Annisa Safitri',price:60000};const hidden=form.querySelector('[name=teacher]');if(hidden)hidden.value=t.name;form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const payload=Object.fromEntries(new FormData(form).entries());payload.teacher=t.name;payload.price=t.price;payload.serviceFee=5000;payload.total=t.price+5000;payload.status='Menunggu konfirmasi tim Eduvora';payload.createdAt=new Date().toISOString();localStorage.setItem('eduvora_demo_request',JSON.stringify(payload));location.href='request-success.html'});});
+
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.querySelector("[data-request-form]");
+    if (!form) return;
+
+    const selected = JSON.parse(
+        sessionStorage.getItem("eduvora_selected_teacher") || "null"
+    );
+
+    if (!selected) {
+        alert("Silakan pilih guru terlebih dahulu.");
+        location.href = "search.html";
+        return;
+    }
+
+    const hidden = form.querySelector('[name="teacher"]');
+    if (hidden) hidden.value = selected.name;
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        if (!form.reportValidity()) return;
+
+        const user = window.EduvoraAuth.currentUser();
+
+        if (!user) {
+            alert("Silakan login kembali.");
+            return;
+        }
+
+        if (user.mode !== "supabase") {
+            alert(
+                "Pengajuan ke database membutuhkan akun Supabase. " +
+                "OTP simulasi belum mempunyai identitas database."
+            );
+            return;
+        }
+
+        try {
+            const values = Object.fromEntries(new FormData(form).entries());
+
+            const request = await window.EduvoraRequestService.create({
+                parent_id: user.id,
+                teacher_id: selected.id,
+                child_grade: values.child_grade,
+                requested_schedule: {
+                    schedule: values.schedule || "",
+                    day: values.day || "",
+                    time: values.time || ""
+                },
+                note: values.note || ""
+            });
+
+            sessionStorage.setItem(
+                "eduvora_latest_request",
+                JSON.stringify(request)
+            );
+
+            location.href = "request-success.html";
+        } catch (error) {
+            console.error(error);
+            alert("Pengajuan gagal: " + error.message);
+        }
+    });
+});
