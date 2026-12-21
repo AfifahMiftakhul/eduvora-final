@@ -23,7 +23,7 @@
                 tutor_fee: tutorFee,
                 service_fee: serviceFee,
                 total_amount: tutorFee + serviceFee,
-                status: "menunggu"
+                status: "pending"
             })
             .select()
             .single();
@@ -58,11 +58,11 @@
 
     async function updateStatus(id, status) {
         const allowed = [
-            "menunggu",
-            "dibayar",
-            "berhasil",
-            "gagal",
-            "dikembalikan"
+            "pending",
+            "paid",
+            "success",
+            "failed",
+            "refunded"
         ];
 
         if (!allowed.includes(status)) {

@@ -1,1 +1,62 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sesi Mengajar | Eduvora</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/css/responsive.css"><script defer src="../../assets/js/app.js"></script><script defer src="../../assets/js/app.js"></script></head><body><header class="site-header"><a class="brand" href="../../index.html"><b>Eduvora</b><small>LES PRIVAT</small></a><nav><a href="../../index.html">Beranda</a><a href="../parent/search.html">Cari Guru</a><a class="btn btn-outline btn-small" href="../../pages/auth/login.html">Masuk</a></nav></header><main class="page-wrap"><div class="breadcrumb">Eduvora / Teacher / Sesi Mengajar</div><div class="page-heading"><span class="eyebrow">TEACHER</span><h1>Sesi Mengajar</h1><p>Riwayat sesi mengajar Anda.</p></div><div class="layout"><aside class="sidebar"><div class="sidebar-label">MENU TEACHER</div><a class="" href="dashboard.html">▦ Dashboard</a><a class="" href="profile.html">○ Profil Saya</a><a class="" href="schedule.html">▣ Jadwal</a><a class="" href="requests.html">▤ Permintaan Les</a><a class="" href="students.html">♙ Murid</a><a class="active" href="sessions.html">◷ Sesi Mengajar</a><a class="" href="earnings.html">$ Pendapatan</a><a class="" href="reviews.html">☆ Ulasan</a><a class="" href="settings.html">⚙ Pengaturan</a></aside><section class="content stack"><div class="empty-state panel"><div class="emoji">📚</div><h3>Belum ada sesi selesai</h3><p>Sesi mengajar yang telah selesai akan tercatat di sini.</p></div></section></div></main></body></html>
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sesi Mengajar | Eduvora</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+  <script defer src="../../assets/js/vendor/supabase.min.js"></script>
+  <script defer src="../../js/config/supabase.js"></script>
+  <script defer src="../../js/services/auth-service.js"></script>
+  <script defer src="../../js/services/request-service.js"></script>
+  <script defer src="../../assets/js/app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../index.html"><b>Eduvora</b><small>LES PRIVAT</small></a>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">Profil</a>
+    <button class="btn btn-outline btn-small" data-logout>Keluar</button>
+  </nav>
+</header>
+
+<main class="page-wrap">
+  <div class="breadcrumb">Eduvora / Guru / Sesi Mengajar</div>
+  <div class="page-heading">
+    <span class="eyebrow">GURU</span>
+    <h1>Sesi Mengajar</h1>
+    <p>Pantau sesi les yang sedang berlangsung dan telah selesai.</p>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-label">MENU GURU</div>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="requests.html">Permintaan Les</a>
+      <a href="students.html">Murid Saya</a>
+      <a href="schedule.html">Jadwal Mengajar</a>
+      <a class="active" href="sessions.html">Sesi Mengajar</a>
+      <a href="earnings.html">Pendapatan</a>
+      <a href="reviews.html">Ulasan</a>
+      <a href="profile.html">Profil Guru</a>
+      <a href="settings.html">Pengaturan</a>
+    </aside>
+
+    <section class="content stack">
+      <div class="panel">
+        <h3>Daftar Sesi</h3>
+        <p class="muted small">Sesi berdasarkan permintaan les yang diterima atau selesai.</p>
+      </div>
+
+      <div class="stack" data-teacher-session-list>
+        <div class="panel">Memuat sesi mengajar...</div>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
+```

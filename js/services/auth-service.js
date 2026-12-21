@@ -1,6 +1,8 @@
 
 /* ==========================================
    EDUVORA - AUTH SERVICE
+   Admin: Email & Password
+   Parent/Teacher: Demo OTP + Anonymous Auth
 ========================================== */
 
 (() => {
@@ -15,16 +17,15 @@
         teacher: "../teacher/dashboard.html"
     };
 
-    function client() {
+    function db() {
         if (!window.supabaseClient) {
             throw new Error("Supabase belum terhubung.");
         }
-
         return window.supabaseClient;
     }
 
-    function saveSession(user) {
-        sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
+    function saveSession(session) {
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
     }
 
     function getSession() {
@@ -36,27 +37,24 @@
     }
 
     async function loginAdmin(email, password) {
-        const { data, error } = await client().auth.signInWithPassword({
+        const { data, error } = await db().auth.signInWithPassword({
             email: email.trim().toLowerCase(),
             password
         });
 
         if (error) throw error;
 
-        const { data: profile, error: profileError } = await client()
+        const { data: profile, error: profileError } = await db()
             .from("profiles")
             .select("*")
             .eq("id", data.user.id)
             .maybeSingle();
 
-        if (profileError) {
-            await client().auth.signOut();
-            throw profileError;
-        }
+        if (profileError) throw profileError;
 
         if (!profile || profile.role !== "admin") {
-            await client().auth.signOut();
-            throw new Error("Akun ini bukan Admin Eduvora.");
+            await db().auth.signOut();
+            throw new Error("Akun bukan Admin.");
         }
 
         const session = {
@@ -80,17 +78,14 @@
             throw new Error("Role tidak valid.");
         }
 
-        sessionStorage.setItem("eduvora_pending_email", email);
+        sessionStorage.setItem("eduvora_pending_email", email.trim().toLowerCase());
         sessionStorage.setItem("eduvora_pending_role", role);
 
-        return {
-            success: true,
-            demoCode: DEMO_OTP
-        };
+        return { success: true, demoCode: DEMO_OTP };
     }
 
-    async function verifyOtp(code) {
-        if (String(code) !== DEMO_OTP) {
+    async function verifyOtp(code, fullName = "") {
+        if (String(code).trim() !== DEMO_OTP) {
             throw new Error("Kode OTP salah. Gunakan 123456.");
         }
 
@@ -101,27 +96,63 @@
             throw new Error("Sesi login tidak ditemukan.");
         }
 
-        /*
-         * OTP simulasi tidak membuat akun Auth Supabase.
-         * ID simulasi disimpan di browser.
-         * Penyimpanan ke tabel dengan foreign key auth.users
-         * memerlukan akun Auth sungguhan.
-         */
-        const storageKey = `eduvora_demo_id_${role}_${email.toLowerCase()}`;
+        // Buat sesi Supabase sungguhan tanpa email OTP.
+        const { data, error } = await db().auth.signInAnonymously();
 
-        let id = localStorage.getItem(storageKey);
+        if (error) {
+            throw new Error(
+                "Login demo gagal. Pastikan Anonymous Sign-Ins diaktifkan: " +
+                error.message
+            );
+        }
 
-        if (!id) {
-            id = crypto.randomUUID();
-            localStorage.setItem(storageKey, id);
+        const user = data.user;
+
+        const name = fullName.trim() ||
+            email.split("@")[0];
+
+        // Simpan profil menggunakan UUID dari Supabase Auth.
+        const { data: profile, error: profileError } = await db()
+            .from("profiles")
+            .upsert({
+                id: user.id,
+                full_name: name,
+                role: role
+            }, {
+                onConflict: "id"
+            })
+            .select()
+            .single();
+
+        if (profileError) {
+            await db().auth.signOut();
+            throw profileError;
+        }
+
+        // Guru mendapatkan profil guru awal.
+        if (role === "teacher") {
+            const { error: teacherError } = await db()
+                .from("teacher_profiles")
+                .upsert({
+                    id: user.id,
+                    fee: 0,
+                    verified: false
+                }, {
+                    onConflict: "id"
+                });
+
+            if (teacherError) {
+                await db().auth.signOut();
+                throw teacherError;
+            }
         }
 
         const session = {
-            id,
-            email: email.toLowerCase(),
-            name: email.split("@")[0],
+            id: user.id,
+            email,
+            name: profile.full_name,
             role,
-            mode: "demo"
+            mode: "anonymous-auth"
         };
 
         saveSession(session);
@@ -133,35 +164,37 @@
     }
 
     async function logout() {
-        const session = getSession();
-
-        if (session?.mode === "supabase") {
-            const { error } = await client().auth.signOut();
-            if (error) throw error;
-        }
+        const { error } = await db().auth.signOut();
+        if (error) throw error;
 
         sessionStorage.removeItem(SESSION_KEY);
-        sessionStorage.removeItem("eduvora_demo_logged_in");
-        sessionStorage.removeItem("eduvora_demo_role");
-        sessionStorage.removeItem("eduvora_demo_email");
 
-        window.location.href = "../auth/login.html";
+        location.href = "../auth/login.html";
     }
 
     function currentUser() {
         return getSession();
     }
 
-    function requireRole(roles) {
+    async function requireRole(roles) {
         const session = getSession();
 
-        if (!session) {
-            window.location.href = "../auth/login.html";
+        if (!session || !roles.includes(session.role)) {
+            location.href = "../auth/login.html";
             return null;
         }
 
-        if (!roles.includes(session.role)) {
-            window.location.href = routes[session.role] || "../auth/login.html";
+        const { data, error } = await db().auth.getSession();
+
+        if (error || !data.session) {
+            sessionStorage.removeItem(SESSION_KEY);
+            location.href = "../auth/login.html";
+            return null;
+        }
+
+        if (data.session.user.id !== session.id) {
+            sessionStorage.removeItem(SESSION_KEY);
+            location.href = "../auth/login.html";
             return null;
         }
 

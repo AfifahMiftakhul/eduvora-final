@@ -1,6 +1,120 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Profil Guru | Eduvora</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/css/responsive.css"><script defer src="../../assets/js/app.js"></script><script defer src="../../assets/js/app.js"></script><script defer src="../../assets/js/data-demo.js"></script><script defer src="../../assets/js/profile.js"></script></head><body><header class="site-header"><a class="brand" href="../../index.html"><b>Eduvora</b><small>LES PRIVAT</small></a><nav><a href="../../index.html">Beranda</a><a href="../parent/search.html">Cari Guru</a><a class="btn btn-outline btn-small" href="../../pages/auth/login.html">Masuk</a></nav></header><main class="page-wrap"><div class="breadcrumb">Eduvora / Parent / Profil Guru</div><div class="page-heading"><span class="eyebrow">PARENT</span><h1>Profil Guru</h1><p>Informasi lengkap guru privat yang dipilih.</p></div><div class="layout"><aside class="sidebar"><div class="sidebar-label">MENU PARENT</div><a class="" href="search.html">⌕ Cari Guru</a><a class="" href="history.html">▤ Riwayat Permintaan</a><a class="" href="account.html">○ Akun Saya</a></aside><section class="content stack">
-<div class="panel row wrap" data-profile-teacher><div class="avatar large" data-teacher-initial>AS</div><div style="flex:1"><span class="tag">Data diperiksa tim</span><h2 data-teacher-name>Annisa Safitri</h2><p class="muted small"><span data-teacher-subject>Bahasa Inggris</span> · S1 Pendidikan</p><p class="muted small" data-teacher-district>Depok, Sleman</p></div></div>
-<div class="panel stack"><h3>Informasi mengajar</h3><div class="grid three"><div><small class="muted">Kelas</small><b>SD kelas 1–6</b></div><div><small class="muted">Pengalaman</small><b>2 tahun</b></div><div><small class="muted">Rating</small><b>⭐ 4,9 / 5</b></div></div><div><b>Jadwal tersedia</b><p class="muted small">Senin, Rabu, Jumat · Sore</p></div><div><b>Metode mengajar</b><p class="muted small">Belajar interaktif melalui latihan dan permainan edukatif.</p></div><div><b>Keunggulan guru</b><p class="muted small">Pendekatan sabar, materi disesuaikan dengan kebutuhan murid.</p></div></div>
-<div class="panel stack"><h3>Ulasan orang tua</h3><b>⭐ 4,9 / 5</b><p class="small">“Anak lebih semangat belajar dan penjelasannya mudah dipahami.”</p><p class="muted small">Ulasan hanya ditampilkan setelah sesi selesai.</p></div>
-<div class="panel stack"><h3>Biaya per pertemuan</h3><div class="row between"><span>Tarif guru</span><b data-teacher-price>Rp60.000</b></div><div class="row between"><span>Biaya layanan Eduvora</span><b>Rp5.000</b></div><div class="divider"></div><div class="row between"><b>Total pembayaran</b><b class="price" data-total-price>Rp65.000</b></div><a class="btn btn-primary btn-block" href="request.html">Ajukan les</a><a class="btn btn-outline btn-block" href="search.html">Pilih guru lain</a></div>
-</section></div></main></body></html>
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profil Guru | Eduvora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+  <script defer src="../../assets/js/vendor/supabase.min.js"></script>
+  <script defer src="../../js/config/supabase.js"></script>
+  <script defer src="../../js/services/auth-service.js"></script>
+  <script defer src="../../js/services/teacher-service.js"></script>
+  <script defer src="../../assets/js/app.js"></script>
+  <script defer src="../../assets/js/profile.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../index.html"><b>Eduvora</b><small>LES PRIVAT</small></a>
+  <nav>
+    <a href="../../index.html">Beranda</a>
+    <a href="search.html">Cari Guru</a>
+    <a class="btn btn-outline btn-small" href="account.html">Akun Saya</a>
+  </nav>
+</header>
+
+<main class="page-wrap">
+  <div class="breadcrumb">Eduvora / Parent / Profil Guru</div>
+  <div class="page-heading">
+    <span class="eyebrow">PARENT</span>
+    <h1>Profil Guru</h1>
+    <p>Informasi lengkap guru privat yang dipilih.</p>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-label">MENU PARENT</div>
+      <a class="active" href="search.html">⌕ Cari Guru</a>
+      <a href="history.html">▤ Riwayat Permintaan</a>
+      <a href="account.html">○ Akun Saya</a>
+    </aside>
+
+    <section class="content stack">
+      <div class="panel row wrap" data-profile-teacher>
+        <div class="avatar large" data-teacher-initial>G</div>
+        <div style="flex:1">
+          <span class="tag">Guru terverifikasi</span>
+          <h2 data-teacher-name>Memuat profil guru...</h2>
+          <p class="muted small"><span data-teacher-subject>-</span></p>
+          <p class="muted small" data-teacher-district>-</p>
+        </div>
+      </div>
+
+      <div class="panel stack">
+        <h3>Informasi mengajar</h3>
+        <div class="grid three">
+          <div>
+            <small class="muted">Pendidikan</small>
+            <b data-teacher-education>-</b>
+          </div>
+          <div>
+            <small class="muted">Pengalaman</small>
+            <b data-teacher-experience>-</b>
+          </div>
+          <div>
+            <small class="muted">Jenis kelamin</small>
+            <b data-teacher-gender>-</b>
+          </div>
+        </div>
+        <div>
+          <b>Metode mengajar</b>
+          <p class="muted small" data-teacher-method>-</p>
+        </div>
+        <div>
+          <b>Deskripsi guru</b>
+          <p class="muted small" data-teacher-description>-</p>
+        </div>
+      </div>
+
+      <div class="panel stack">
+        <h3>Jadwal tersedia</h3>
+        <div data-teacher-schedules>
+          <p class="muted small">Memuat jadwal guru...</p>
+        </div>
+      </div>
+
+      <div class="panel stack">
+        <h3>Ulasan orang tua</h3>
+        <div data-teacher-reviews>
+          <p class="muted small">Belum ada ulasan yang ditampilkan.</p>
+        </div>
+      </div>
+
+      <div class="panel stack">
+        <h3>Biaya per pertemuan</h3>
+        <div class="row between">
+          <span>Tarif guru</span>
+          <b data-teacher-price>Rp0</b>
+        </div>
+        <div class="row between">
+          <span>Biaya layanan Eduvora</span>
+          <b>Rp5.000</b>
+        </div>
+        <div class="divider"></div>
+        <div class="row between">
+          <b>Total pembayaran</b>
+          <b class="price" data-total-price>Rp0</b>
+        </div>
+        <a class="btn btn-primary btn-block" href="request.html">Ajukan les</a>
+        <a class="btn btn-outline btn-block" href="search.html">Pilih guru lain</a>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
+```

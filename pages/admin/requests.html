@@ -1,1 +1,58 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manajemen Permintaan Les | Eduvora</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/css/responsive.css"><script defer src="../../assets/js/app.js"></script><script defer src="../../assets/js/app.js"></script></head><body><header class="site-header"><a class="brand" href="../../index.html"><b>Eduvora</b><small>LES PRIVAT</small></a><nav><a href="../../index.html">Beranda</a><a href="../parent/search.html">Cari Guru</a><a class="btn btn-outline btn-small" href="../../pages/auth/login.html">Masuk</a></nav></header><main class="page-wrap"><div class="breadcrumb">Eduvora / Admin / Manajemen Permintaan Les</div><div class="page-heading"><span class="eyebrow">ADMIN</span><h1>Manajemen Permintaan Les</h1><p>Kelola konfirmasi permintaan melalui tim Eduvora.</p></div><div class="layout"><aside class="sidebar"><div class="sidebar-label">MENU ADMIN</div><a class="" href="dashboard.html">▦ Dashboard</a><a class="" href="teachers.html">♙ Data Guru</a><a class="" href="parents.html">♧ Orang Tua</a><a class="active" href="requests.html">▤ Permintaan Les</a><a class="" href="payments.html">$ Pembayaran</a><a class="" href="reviews.html">☆ Ulasan</a><a class="" href="settings.html">⚙ Pengaturan</a></aside><section class="content stack"><div class="panel stack"><div class="row between wrap"><div><b>Annisa Safitri · Bahasa Inggris</b><p class="muted small">Orang tua: Orang Tua Contoh · Kelas 4 SD</p></div><span class="tag orange">Menunggu konfirmasi guru</span></div><p class="small muted">Admin/tim Eduvora mencatat hasil komunikasi dengan guru dan orang tua. Konfirmasi dilakukan melalui WhatsApp, bukan otomatis oleh sistem.</p><div class="field"><label>Catatan tim</label><textarea placeholder="Catat hasil konfirmasi melalui WhatsApp..."></textarea></div><div class="form-grid"><div class="field"><label>Status permintaan</label><select><option>Menunggu konfirmasi guru</option><option>Guru bersedia</option><option>Guru tidak tersedia</option><option>Menunggu pembayaran</option><option>Pembayaran diterima</option><option>Sesi selesai</option></select></div><div class="field"><label>Nomor referensi</label><input placeholder="Dibuat otomatis setelah database aktif"></div></div><div class="actions"><button class="btn btn-primary" data-demo-action>Perbarui status</button><button class="btn btn-outline" data-demo-action>Hubungi pihak terkait</button></div></div></section></div></main></body></html>
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Permintaan Les | Eduvora</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+  <script defer src="../../assets/js/vendor/supabase.min.js"></script>
+  <script defer src="../../js/config/supabase.js"></script>
+  <script defer src="../../js/services/admin-service.js"></script>
+  <script defer src="../../assets/js/admin-pages.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../../index.html">
+      <b>Eduvora</b><small>LES PRIVAT</small>
+    </a>
+    <nav>
+      <a href="../../index.html">Beranda</a>
+      <a href="../auth/login.html">Keluar</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <div class="breadcrumb">Eduvora / Admin / Permintaan Les</div>
+
+    <div class="page-heading">
+      <span class="eyebrow">ADMIN</span>
+      <h1>Permintaan Les</h1>
+      <p>Pantau dan kelola permintaan les privat.</p>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-label">MENU ADMIN</div>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="teachers.html">Data Guru</a>
+        <a href="parents.html">Orang Tua</a>
+        <a class="active" href="requests.html">Permintaan Les</a>
+        <a href="payments.html">Pembayaran</a>
+        <a href="reviews.html">Ulasan</a>
+        <a href="settings.html">Pengaturan</a>
+      </aside>
+
+      <section class="content">
+        <div class="panel">
+          <h3>Daftar Permintaan Les</h3>
+          <p class="muted small">Pantau status permintaan dari orang tua.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
+```

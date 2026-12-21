@@ -1,6 +1,6 @@
 
 /* ==========================================
-   EDUVORA - LESSON REQUEST SERVICE
+   EDUVORA - REQUEST SERVICE
 ========================================== */
 
 (() => {
@@ -8,16 +8,30 @@
 
     const db = () => window.supabaseClient;
 
+    const STATUSES = [
+        "pending",
+        "accepted",
+        "rejected",
+        "completed",
+        "cancelled"
+    ];
+
     async function create(payload) {
+        const user = window.EduvoraAuth.currentUser();
+
+        if (!user || user.role !== "parent") {
+            throw new Error("Hanya Orang Tua yang dapat mengajukan les.");
+        }
+
         const { data, error } = await db()
             .from("lesson_requests")
             .insert({
-                parent_id: payload.parent_id,
+                parent_id: user.id,
                 teacher_id: payload.teacher_id,
                 child_grade: Number(payload.child_grade),
                 requested_schedule: payload.requested_schedule,
                 note: payload.note || null,
-                status: "menunggu"
+                status: "pending"
             })
             .select()
             .single();
@@ -57,13 +71,7 @@
     async function getForTeacher(teacherId) {
         const { data, error } = await db()
             .from("lesson_requests")
-            .select(`
-                *,
-                profiles!lesson_requests_parent_id_fkey (
-                    full_name,
-                    whatsapp
-                )
-            `)
+            .select("*")
             .eq("teacher_id", teacherId)
             .order("created_at", { ascending: false });
 
@@ -84,16 +92,7 @@
     }
 
     async function updateStatus(id, status) {
-        const allowed = [
-            "menunggu",
-            "diterima",
-            "ditolak",
-            "berlangsung",
-            "selesai",
-            "dibatalkan"
-        ];
-
-        if (!allowed.includes(status)) {
+        if (!STATUSES.includes(status)) {
             throw new Error("Status permintaan tidak valid.");
         }
 
@@ -114,6 +113,7 @@
         getForParent,
         getForTeacher,
         getAll,
-        updateStatus
+        updateStatus,
+        STATUSES
     };
 })();

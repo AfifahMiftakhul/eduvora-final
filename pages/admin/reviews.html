@@ -1,1 +1,58 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manajemen Ulasan | Eduvora</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/css/responsive.css"><script defer src="../../assets/js/app.js"></script><script defer src="../../assets/js/app.js"></script></head><body><header class="site-header"><a class="brand" href="../../index.html"><b>Eduvora</b><small>LES PRIVAT</small></a><nav><a href="../../index.html">Beranda</a><a href="../parent/search.html">Cari Guru</a><a class="btn btn-outline btn-small" href="../../pages/auth/login.html">Masuk</a></nav></header><main class="page-wrap"><div class="breadcrumb">Eduvora / Admin / Manajemen Ulasan</div><div class="page-heading"><span class="eyebrow">ADMIN</span><h1>Manajemen Ulasan</h1><p>Pantau ulasan orang tua setelah sesi selesai.</p></div><div class="layout"><aside class="sidebar"><div class="sidebar-label">MENU ADMIN</div><a class="" href="dashboard.html">▦ Dashboard</a><a class="" href="teachers.html">♙ Data Guru</a><a class="" href="parents.html">♧ Orang Tua</a><a class="" href="requests.html">▤ Permintaan Les</a><a class="" href="payments.html">$ Pembayaran</a><a class="active" href="reviews.html">☆ Ulasan</a><a class="" href="settings.html">⚙ Pengaturan</a></aside><section class="content stack"><div class="empty-state panel"><div class="emoji">⭐</div><h3>Belum ada ulasan yang perlu ditinjau</h3><p>Ulasan dari sesi yang selesai akan tampil di halaman ini.</p></div></section></div></main></body></html>
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ulasan | Eduvora</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+
+  <script defer src="../../assets/js/vendor/supabase.min.js"></script>
+  <script defer src="../../js/config/supabase.js"></script>
+  <script defer src="../../js/services/admin-service.js"></script>
+  <script defer src="../../assets/js/admin-pages.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../../index.html">
+      <b>Eduvora</b><small>LES PRIVAT</small>
+    </a>
+    <nav>
+      <a href="../../index.html">Beranda</a>
+      <a href="../auth/login.html">Keluar</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <div class="breadcrumb">Eduvora / Admin / Ulasan</div>
+
+    <div class="page-heading">
+      <span class="eyebrow">ADMIN</span>
+      <h1>Ulasan</h1>
+      <p>Lihat ulasan orang tua terhadap guru privat.</p>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-label">MENU ADMIN</div>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="teachers.html">Data Guru</a>
+        <a href="parents.html">Orang Tua</a>
+        <a href="requests.html">Permintaan Les</a>
+        <a href="payments.html">Pembayaran</a>
+        <a class="active" href="reviews.html">Ulasan</a>
+        <a href="settings.html">Pengaturan</a>
+      </aside>
+
+      <section class="content">
+        <div class="panel">
+          <h3>Daftar Ulasan</h3>
+          <p class="muted small">Ulasan yang diberikan oleh orang tua.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
+```

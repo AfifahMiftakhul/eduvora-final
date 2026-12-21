@@ -1,1 +1,95 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard | Eduvora</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/css/responsive.css"><script defer src="../../assets/js/app.js"></script><script defer src="../../assets/js/app.js"></script></head><body><header class="site-header"><a class="brand" href="../../index.html"><b>Eduvora</b><small>LES PRIVAT</small></a><nav><a href="../../index.html">Beranda</a><a href="../parent/search.html">Cari Guru</a><a class="btn btn-outline btn-small" href="../../pages/auth/login.html">Masuk</a></nav></header><main class="page-wrap"><div class="breadcrumb">Eduvora / Teacher / Dashboard</div><div class="page-heading"><span class="eyebrow">TEACHER</span><h1>Dashboard</h1><p>Ringkasan aktivitas mengajar Anda.</p></div><div class="layout"><aside class="sidebar"><div class="sidebar-label">MENU TEACHER</div><a class="active" href="dashboard.html">▦ Dashboard</a><a class="" href="profile.html">○ Profil Saya</a><a class="" href="schedule.html">▣ Jadwal</a><a class="" href="requests.html">▤ Permintaan Les</a><a class="" href="students.html">♙ Murid</a><a class="" href="sessions.html">◷ Sesi Mengajar</a><a class="" href="earnings.html">$ Pendapatan</a><a class="" href="reviews.html">☆ Ulasan</a><a class="" href="settings.html">⚙ Pengaturan</a></aside><section class="content stack"><div class="stat-grid"><div class="stat-card"><small>Permintaan diproses</small><strong>3</strong></div><div class="stat-card"><small>Jadwal aktif</small><strong>2</strong></div><div class="stat-card"><small>Sesi selesai</small><strong>12</strong></div><div class="stat-card"><small>Pendapatan demo</small><strong>Rp720rb</strong></div></div><div class="panel stack"><h3>Selamat datang, Guru!</h3><p class="muted small">Tim Eduvora menjadi penghubung konfirmasi permintaan. Tim akan menghubungi Anda melalui WhatsApp untuk memastikan ketersediaan. Guru tidak menerima atau menolak permintaan secara langsung melalui dashboard.</p><a class="btn btn-primary" href="requests.html">Lihat informasi permintaan</a></div><div class="panel"><h3>Pengingat</h3><p class="muted small">Pastikan profil, bidang les, tarif, dan jadwal ketersediaan selalu diperbarui.</p></div></section></div></main></body></html>
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Guru | Eduvora</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+  <script defer src="../../assets/js/vendor/supabase.min.js"></script>
+  <script defer src="../../js/config/supabase.js"></script>
+  <script defer src="../../js/services/auth-service.js"></script>
+  <script defer src="../../js/services/teacher-service.js"></script>
+  <script defer src="../../js/services/request-service.js"></script>
+  <script defer src="../../assets/js/app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../index.html"><b>Eduvora</b><small>LES PRIVAT</small></a>
+  <nav>
+    <a href="requests.html">Permintaan</a>
+    <a href="profile.html">Profil</a>
+    <button class="btn btn-outline btn-small" data-logout>Keluar</button>
+  </nav>
+</header>
+
+<main class="page-wrap">
+  <div class="breadcrumb">Eduvora / Guru / Dashboard</div>
+  <div class="page-heading">
+    <span class="eyebrow">DASHBOARD GURU</span>
+    <h1>Dashboard</h1>
+    <p>Kelola aktivitas mengajar Anda di Eduvora.</p>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-label">MENU GURU</div>
+      <a class="active" href="dashboard.html">Dashboard</a>
+      <a href="requests.html">Permintaan Les</a>
+      <a href="students.html">Murid Saya</a>
+      <a href="schedule.html">Jadwal Mengajar</a>
+      <a href="sessions.html">Sesi Mengajar</a>
+      <a href="earnings.html">Pendapatan</a>
+      <a href="reviews.html">Ulasan</a>
+      <a href="profile.html">Profil Guru</a>
+      <a href="settings.html">Pengaturan</a>
+    </aside>
+
+    <section class="content stack">
+      <div class="panel">
+        <span class="eyebrow">SELAMAT DATANG</span>
+        <h2 data-teacher-welcome>Halo, Guru!</h2>
+        <p class="muted small">Semangat mengajar dan membantu anak belajar.</p>
+        <span class="tag orange" data-verification-status>Memuat status verifikasi</span>
+      </div>
+
+      <div class="grid three">
+        <div class="panel">
+          <small class="muted">Permintaan baru</small>
+          <h2 data-teacher-request-count>0</h2>
+        </div>
+        <div class="panel">
+          <small class="muted">Murid aktif</small>
+          <h2 data-teacher-student-count>0</h2>
+        </div>
+        <div class="panel">
+          <small class="muted">Sesi selesai</small>
+          <h2 data-teacher-session-count>0</h2>
+        </div>
+      </div>
+
+      <div class="panel stack">
+        <div class="row between">
+          <h3>Permintaan terbaru</h3>
+          <a href="requests.html">Lihat semua</a>
+        </div>
+        <div data-teacher-dashboard-requests>
+          <p class="muted small">Memuat permintaan...</p>
+        </div>
+      </div>
+
+      <div class="panel stack">
+        <h3>Akses cepat</h3>
+        <div class="actions">
+          <a class="btn btn-primary" href="requests.html">Lihat permintaan</a>
+          <a class="btn btn-outline" href="schedule.html">Atur jadwal</a>
+          <a class="btn btn-outline" href="profile.html">Edit profil</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
+```

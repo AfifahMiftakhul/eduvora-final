@@ -1,183 +1,227 @@
+(() => {
+  "use strict";
 
-// ==========================================
-// EDUVORA - ADMIN TEACHERS
-// ==========================================
+  const db = () => window.supabaseClient;
 
-document.addEventListener("DOMContentLoaded", () => {
+  const escapeHTML = (value) =>
+    String(value ?? "").replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
 
-    const listContainer = document.querySelector("[data-admin-teacher-list]");
-    const searchInput = document.querySelector("[data-admin-teacher-search]");
-    const addForm = document.querySelector("[data-admin-teacher-form]");
+  const notify = (message, type = "success") => {
+    if (window.EduvoraNotifications?.show) {
+      window.EduvoraNotifications.show(message, type);
+    } else {
+      alert(message);
+    }
+  };
 
-    if (!listContainer || !window.EduvoraTeachers) return;
+  const getSubjectNames = (teacher) => {
+    const relations = teacher.teacher_subjects || [];
 
-    const { getAll, save, escapeHTML } = window.EduvoraTeachers;
+    return relations
+      .map((item) => item.subjects?.name)
+      .filter(Boolean)
+      .join(", ") || "Belum diatur";
+  };
 
-    function renderTeachers() {
+  async function loadTeachers() {
+    const tbody = document.querySelector("[data-admin-teacher-list]");
+    if (!tbody) return;
 
-        const keyword = searchInput?.value.trim().toLowerCase() || "";
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="5">Memuat data guru...</td>
+      </tr>
+    `;
 
-        const teachers = getAll().filter(teacher => {
-            return (
-                teacher.name.toLowerCase().includes(keyword) ||
-                teacher.subject.toLowerCase().includes(keyword) ||
-                teacher.district.toLowerCase().includes(keyword)
-            );
-        });
+    try {
+      const { data, error } = await db()
+        .from("teacher_profiles")
+        .select(`
+          id,
+          education,
+          gender,
+          experience,
+          teaching_method,
+          description,
+          district,
+          fee,
+          verified,
+          profiles!teacher_profiles_id_fkey (
+            full_name,
+            whatsapp,
+            role
+          ),
+          teacher_subjects (
+            subjects (
+              name
+            )
+          )
+        `)
+        .order("verified", { ascending: true });
 
-        if (!teachers.length) {
-            listContainer.innerHTML = `
-                <div class="panel empty-state">
-                    <div class="emoji">👩‍🏫</div>
-                    <h3>Guru tidak ditemukan</h3>
-                    <p>Belum ada data guru yang sesuai.</p>
-                </div>
-            `;
-            return;
-        }
+      if (error) throw error;
 
-        listContainer.innerHTML = teachers.map(teacher => `
-            <article class="panel teacher-card">
+      renderTeachers(data || []);
+    } catch (error) {
+      console.error("Gagal memuat data guru:", error);
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="5">Gagal memuat data guru: ${escapeHTML(error.message)}</td>
+        </tr>
+      `;
+    }
+  }
 
-                <div class="avatar">
-                    ${escapeHTML(teacher.initial || teacher.name.substring(0, 2))}
-                </div>
+  function renderTeachers(teachers) {
+    const tbody = document.querySelector("[data-admin-teacher-list]");
+    if (!tbody) return;
 
-                <div>
-                    <h3>${escapeHTML(teacher.name)}</h3>
-
-                    <div class="teacher-meta">
-                        <span>${escapeHTML(teacher.subject)}</span>
-                        <span>•</span>
-                        <span>${escapeHTML(teacher.district)}</span>
-                    </div>
-
-                    <div>
-                        <span class="tag ${teacher.verified ? "" : "orange"}">
-                            ${teacher.verified ? "Terverifikasi" : "Belum diverifikasi"}
-                        </span>
-                    </div>
-                </div>
-
-                <div class="stack">
-                    <button
-                        class="btn ${teacher.verified ? "btn-outline" : "btn-primary"} btn-small"
-                        data-verify="${escapeHTML(teacher.id)}"
-                    >
-                        ${teacher.verified ? "Batalkan verifikasi" : "Verifikasi"}
-                    </button>
-
-                    <button
-                        class="btn btn-danger btn-small"
-                        data-delete="${escapeHTML(teacher.id)}"
-                    >
-                        Hapus
-                    </button>
-                </div>
-
-            </article>
-        `).join("");
+    if (!teachers.length) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="5">Belum ada data guru.</td>
+        </tr>
+      `;
+      return;
     }
 
-    // Tambah guru
-    if (addForm) {
-        addForm.addEventListener("submit", event => {
+    tbody.innerHTML = teachers.map((teacher) => {
+      const name = teacher.profiles?.full_name || "Nama belum diisi";
+      const subject = getSubjectNames(teacher);
+      const district = teacher.district || "Belum diatur";
+      const verified = teacher.verified === true;
 
-            event.preventDefault();
-
-            const formData = new FormData(addForm);
-            const data = Object.fromEntries(formData.entries());
-
-            if (!data.name || !data.subject || !data.district) {
-                alert("Nama, bidang les, dan kecamatan wajib diisi.");
-                return;
+      return `
+        <tr data-teacher-row="${escapeHTML(teacher.id)}">
+          <td>${escapeHTML(name)}</td>
+          <td>${escapeHTML(subject)}</td>
+          <td>${escapeHTML(district)}</td>
+          <td>
+            ${
+              verified
+                ? '<span class="tag">Terverifikasi</span>'
+                : '<span class="tag orange">Perlu ditinjau</span>'
             }
+          </td>
+          <td>
+            <button
+              class="btn btn-soft btn-small"
+              type="button"
+              data-teacher-detail="${escapeHTML(teacher.id)}"
+            >
+              Detail
+            </button>
 
-            const teachers = getAll();
+            <button
+              class="btn btn-primary btn-small"
+              type="button"
+              data-teacher-verify="${escapeHTML(teacher.id)}"
+              data-verified="${verified}"
+            >
+              ${verified ? "Batalkan verifikasi" : "Verifikasi"}
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join("");
 
-            const newTeacher = {
-                id: "guru-" + Date.now(),
-                name: data.name.trim(),
-                initial: data.name.trim().substring(0, 2).toUpperCase(),
-                subject: data.subject,
-                education: data.education || "-",
-                gender: data.gender || "-",
-                district: data.district,
-                grades: data.grades || "SD kelas 1–6",
-                days: data.days || "-",
-                times: data.times || "-",
-                experience: data.experience || "-",
-                price: Number(data.price) || 0,
-                rating: 0,
-                verified: false,
-                description: data.description || ""
-            };
+    bindActions(teachers);
+  }
 
-            teachers.push(newTeacher);
+  function bindActions(teachers) {
+    const tbody = document.querySelector("[data-admin-teacher-list]");
 
-            save(teachers);
+    tbody.querySelectorAll("[data-teacher-detail]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const teacher = teachers.find(
+          (item) => item.id === button.dataset.teacherDetail
+        );
 
-            addForm.reset();
-
-            renderTeachers();
-
-            alert("Guru berhasil ditambahkan. Silakan verifikasi sebelum ditampilkan kepada Orang Tua.");
-        });
-    }
-
-    // Tombol verifikasi dan hapus
-    listContainer.addEventListener("click", event => {
-
-        const verifyButton = event.target.closest("[data-verify]");
-        const deleteButton = event.target.closest("[data-delete]");
-
-        if (verifyButton) {
-
-            const id = verifyButton.dataset.verify;
-
-            const teachers = getAll().map(teacher => {
-                if (teacher.id === id) {
-                    return {
-                        ...teacher,
-                        verified: !teacher.verified
-                    };
-                }
-
-                return teacher;
-            });
-
-            save(teachers);
-            renderTeachers();
-
-        }
-
-        if (deleteButton) {
-
-            const id = deleteButton.dataset.delete;
-
-            if (!confirm("Apakah kamu yakin ingin menghapus guru ini?")) {
-                return;
-            }
-
-            const teachers = getAll().filter(
-                teacher => teacher.id !== id
-            );
-
-            save(teachers);
-            renderTeachers();
-
-            alert("Data guru berhasil dihapus.");
-
-        }
-
+        if (teacher) showDetail(teacher);
+      });
     });
 
-    // Pencarian
-    searchInput?.addEventListener("input", renderTeachers);
+    tbody.querySelectorAll("[data-teacher-verify]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const id = button.dataset.teacherVerify;
+        const currentlyVerified = button.dataset.verified === "true";
+        const nextStatus = !currentlyVerified;
 
-    // Perbarui tampilan jika data berubah
-    window.addEventListener("eduvora:teachers-updated", renderTeachers);
+        const message = nextStatus
+          ? "Verifikasi profil guru ini?"
+          : "Batalkan verifikasi guru ini?";
 
-    renderTeachers();
+        if (!confirm(message)) return;
 
-});
+        button.disabled = true;
+
+        try {
+          const { error } = await db()
+            .from("teacher_profiles")
+            .update({ verified: nextStatus })
+            .eq("id", id);
+
+          if (error) throw error;
+
+          notify(
+            nextStatus
+              ? "Guru berhasil diverifikasi."
+              : "Verifikasi guru dibatalkan."
+          );
+
+          await loadTeachers();
+        } catch (error) {
+          console.error(error);
+          notify("Gagal mengubah status: " + error.message, "error");
+          button.disabled = false;
+        }
+      });
+    });
+  }
+
+  function showDetail(teacher) {
+    const name = teacher.profiles?.full_name || "Nama belum diisi";
+    const subject = getSubjectNames(teacher);
+
+    alert(
+      "DETAIL GURU\n\n" +
+      "Nama: " + name + "\n" +
+      "Bidang: " + subject + "\n" +
+      "Lokasi: " + (teacher.district || "-") + "\n" +
+      "Pendidikan: " + (teacher.education || "-") + "\n" +
+      "Jenis kelamin: " + (teacher.gender || "-") + "\n" +
+      "Pengalaman: " + (teacher.experience || "-") + "\n" +
+      "Metode mengajar: " + (teacher.teaching_method || "-") + "\n" +
+      "Biaya: Rp" + Number(teacher.fee || 0).toLocaleString("id-ID") + "\n" +
+      "Deskripsi: " + (teacher.description || "-") + "\n" +
+      "Status: " + (teacher.verified ? "Terverifikasi" : "Belum diverifikasi")
+    );
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const tbody = document.querySelector("[data-admin-teacher-list]");
+    if (!tbody) return;
+
+    loadTeachers();
+
+    const addButton = document.querySelector("[data-admin-add-teacher]");
+    if (addButton) {
+      addButton.addEventListener("click", () => {
+        notify(
+          "Akun guru dibuat melalui proses pendaftaran/login guru. Admin dapat memverifikasi profil guru dari halaman ini.",
+          "info"
+        );
+      });
+    }
+  });
+
+  window.EduvoraAdminTeachers = {
+    loadTeachers
+  };
+})();

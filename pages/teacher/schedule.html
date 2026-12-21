@@ -1,1 +1,91 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jadwal Mengajar | Eduvora</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/css/responsive.css"><script defer src="../../assets/js/app.js"></script><script defer src="../../assets/js/app.js"></script></head><body><header class="site-header"><a class="brand" href="../../index.html"><b>Eduvora</b><small>LES PRIVAT</small></a><nav><a href="../../index.html">Beranda</a><a href="../parent/search.html">Cari Guru</a><a class="btn btn-outline btn-small" href="../../pages/auth/login.html">Masuk</a></nav></header><main class="page-wrap"><div class="breadcrumb">Eduvora / Teacher / Jadwal Mengajar</div><div class="page-heading"><span class="eyebrow">TEACHER</span><h1>Jadwal Mengajar</h1><p>Atur waktu yang dapat dipertimbangkan oleh tim Eduvora.</p></div><div class="layout"><aside class="sidebar"><div class="sidebar-label">MENU TEACHER</div><a class="" href="dashboard.html">▦ Dashboard</a><a class="" href="profile.html">○ Profil Saya</a><a class="active" href="schedule.html">▣ Jadwal</a><a class="" href="requests.html">▤ Permintaan Les</a><a class="" href="students.html">♙ Murid</a><a class="" href="sessions.html">◷ Sesi Mengajar</a><a class="" href="earnings.html">$ Pendapatan</a><a class="" href="reviews.html">☆ Ulasan</a><a class="" href="settings.html">⚙ Pengaturan</a></aside><section class="content stack"><form class="panel stack"><h3>Ketersediaan mingguan</h3><p class="muted small">Pilih hari dan waktu yang memungkinkan Anda mengajar.</p><div class="filter-checks"><label><input type="checkbox">Senin</label><label><input type="checkbox">Selasa</label><label><input type="checkbox">Rabu</label><label><input type="checkbox">Kamis</label><label><input type="checkbox">Jumat</label><label><input type="checkbox">Sabtu</label><label><input type="checkbox">Minggu</label></div><div class="form-grid"><div class="field"><label>Waktu mulai</label><input type="time"></div><div class="field"><label>Waktu selesai</label><input type="time"></div></div><button type="button" class="btn btn-primary" data-demo-action>Simpan jadwal</button></form></section></div></main></body></html>
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jadwal Mengajar | Eduvora</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+  <script defer src="../../assets/js/vendor/supabase.min.js"></script>
+  <script defer src="../../js/config/supabase.js"></script>
+  <script defer src="../../js/services/auth-service.js"></script>
+  <script defer src="../../js/services/teacher-service.js"></script>
+  <script defer src="../../assets/js/app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../index.html"><b>Eduvora</b><small>LES PRIVAT</small></a>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">Profil</a>
+    <button class="btn btn-outline btn-small" data-logout>Keluar</button>
+  </nav>
+</header>
+
+<main class="page-wrap">
+  <div class="breadcrumb">Eduvora / Guru / Jadwal Mengajar</div>
+  <div class="page-heading">
+    <span class="eyebrow">GURU</span>
+    <h1>Jadwal Mengajar</h1>
+    <p>Atur hari dan waktu ketersediaan mengajar Anda.</p>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-label">MENU GURU</div>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="requests.html">Permintaan Les</a>
+      <a href="students.html">Murid Saya</a>
+      <a class="active" href="schedule.html">Jadwal Mengajar</a>
+      <a href="sessions.html">Sesi Mengajar</a>
+      <a href="earnings.html">Pendapatan</a>
+      <a href="reviews.html">Ulasan</a>
+      <a href="profile.html">Profil Guru</a>
+      <a href="settings.html">Pengaturan</a>
+    </aside>
+
+    <section class="content stack">
+      <form class="panel stack" data-schedule-form>
+        <h3>Tambah Jadwal</h3>
+
+        <div class="field">
+          <label>Hari</label>
+          <select name="day_of_week" required>
+            <option value="">Pilih hari</option>
+            <option value="Senin">Senin</option>
+            <option value="Selasa">Selasa</option>
+            <option value="Rabu">Rabu</option>
+            <option value="Kamis">Kamis</option>
+            <option value="Jumat">Jumat</option>
+            <option value="Sabtu">Sabtu</option>
+            <option value="Minggu">Minggu</option>
+          </select>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>Jam mulai</label>
+            <input type="time" name="start_time" required>
+          </div>
+          <div class="field">
+            <label>Jam selesai</label>
+            <input type="time" name="end_time" required>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Tambah jadwal</button>
+      </form>
+
+      <div class="panel stack">
+        <h3>Jadwal Tersedia</h3>
+        <div data-teacher-schedule-list>
+          <p class="muted small">Memuat jadwal...</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
+```

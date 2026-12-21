@@ -1,1 +1,134 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Profil Saya | Eduvora</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/css/responsive.css"><script defer src="../../assets/js/app.js"></script><script defer src="../../assets/js/app.js"></script></head><body><header class="site-header"><a class="brand" href="../../index.html"><b>Eduvora</b><small>LES PRIVAT</small></a><nav><a href="../../index.html">Beranda</a><a href="../parent/search.html">Cari Guru</a><a class="btn btn-outline btn-small" href="../../pages/auth/login.html">Masuk</a></nav></header><main class="page-wrap"><div class="breadcrumb">Eduvora / Teacher / Profil Saya</div><div class="page-heading"><span class="eyebrow">TEACHER</span><h1>Profil Saya</h1><p>Kelola informasi profil dan kualifikasi yang ditampilkan kepada orang tua.</p></div><div class="layout"><aside class="sidebar"><div class="sidebar-label">MENU TEACHER</div><a class="" href="dashboard.html">▦ Dashboard</a><a class="active" href="profile.html">○ Profil Saya</a><a class="" href="schedule.html">▣ Jadwal</a><a class="" href="requests.html">▤ Permintaan Les</a><a class="" href="students.html">♙ Murid</a><a class="" href="sessions.html">◷ Sesi Mengajar</a><a class="" href="earnings.html">$ Pendapatan</a><a class="" href="reviews.html">☆ Ulasan</a><a class="" href="settings.html">⚙ Pengaturan</a></aside><section class="content stack"><form class="panel stack"><div class="row"><div class="avatar large">GU</div><div><b>Profil Guru</b><p class="muted small">Status verifikasi: <span class="tag orange">Perlu ditinjau</span></p></div></div><div class="form-grid"><div class="field"><label>Nama lengkap</label><input placeholder="Nama sesuai identitas" required></div><div class="field"><label>Pendidikan terakhir</label><input placeholder="Contoh: S1 Pendidikan"></div><div class="field"><label>Jenis kelamin</label><select><option>Perempuan</option><option>Laki-laki</option></select></div><div class="field"><label>Kecamatan</label><input placeholder="Kecamatan di Sleman"></div><div class="field"><label>Bidang les</label><select><option>Bahasa Inggris</option><option>Matematika</option><option>Mengaji</option></select></div><div class="field"><label>Kelas yang diajar</label><select><option>SD kelas 1–6</option><option>SD kelas 1–3</option><option>SD kelas 4–6</option></select></div><div class="field"><label>Tarif per pertemuan (Rp)</label><input type="number" min="0" placeholder="60000"></div><div class="field"><label>Pengalaman mengajar</label><input placeholder="Contoh: 2 tahun"></div><div class="field full"><label>Metode dan keunggulan mengajar</label><textarea placeholder="Jelaskan pendekatan mengajar Anda"></textarea></div></div><button type="button" class="btn btn-primary" data-demo-action>Ajukan perubahan profil</button></form></section></div></main></body></html>
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profil Guru | Eduvora</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css">
+  <script defer src="../../assets/js/vendor/supabase.min.js"></script>
+  <script defer src="../../js/config/supabase.js"></script>
+  <script defer src="../../js/services/auth-service.js"></script>
+  <script defer src="../../js/services/teacher-service.js"></script>
+  <script defer src="../../assets/js/app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../../index.html"><b>Eduvora</b><small>LES PRIVAT</small></a>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="requests.html">Permintaan</a>
+    <button class="btn btn-outline btn-small" data-logout>Keluar</button>
+  </nav>
+</header>
+
+<main class="page-wrap">
+  <div class="breadcrumb">Eduvora / Guru / Profil</div>
+  <div class="page-heading">
+    <span class="eyebrow">GURU</span>
+    <h1>Profil Guru</h1>
+    <p>Lengkapi informasi agar orang tua mengenal Anda.</p>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-label">MENU GURU</div>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="requests.html">Permintaan Les</a>
+      <a href="students.html">Murid Saya</a>
+      <a href="schedule.html">Jadwal Mengajar</a>
+      <a href="sessions.html">Sesi Mengajar</a>
+      <a href="earnings.html">Pendapatan</a>
+      <a href="reviews.html">Ulasan</a>
+      <a class="active" href="profile.html">Profil Guru</a>
+      <a href="settings.html">Pengaturan</a>
+    </aside>
+
+    <section class="content">
+      <form class="panel stack" data-teacher-profile-form>
+        <div class="row">
+          <div class="avatar large" data-teacher-initial>G</div>
+          <div>
+            <h3 data-teacher-profile-name>Profil Saya</h3>
+            <span class="tag orange" data-teacher-verification>Belum diverifikasi</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Nama lengkap</label>
+          <input name="full_name" required data-profile-name>
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          <input name="email" type="email" readonly data-profile-email>
+        </div>
+
+        <div class="field">
+          <label>Nomor WhatsApp</label>
+          <input name="whatsapp" type="tel" data-profile-whatsapp>
+        </div>
+
+        <div class="field">
+          <label>Pendidikan terakhir</label>
+          <input name="education" required placeholder="Contoh: S1 Pendidikan Matematika">
+        </div>
+
+        <div class="field">
+          <label>Jenis kelamin</label>
+          <select name="gender" required>
+            <option value="">Pilih jenis kelamin</option>
+            <option value="Perempuan">Perempuan</option>
+            <option value="Laki-laki">Laki-laki</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Pengalaman mengajar</label>
+          <input name="experience" placeholder="Contoh: 2 tahun">
+        </div>
+
+        <div class="field">
+          <label>Kecamatan domisili</label>
+          <select name="district" required>
+            <option value="">Pilih kecamatan</option>
+            <option value="Depok">Depok</option>
+            <option value="Gamping">Gamping</option>
+            <option value="Godean">Godean</option>
+            <option value="Kalasan">Kalasan</option>
+            <option value="Ngaglik">Ngaglik</option>
+            <option value="Sleman">Sleman</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Tarif per pertemuan (Rp)</label>
+          <input name="fee" type="number" min="0" required placeholder="Contoh: 50000">
+        </div>
+
+        <div class="field">
+          <label>Metode mengajar</label>
+          <textarea name="teaching_method" placeholder="Jelaskan metode mengajar Anda"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Deskripsi diri</label>
+          <textarea name="description" placeholder="Ceritakan pengalaman dan keunggulan Anda"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Mata pelajaran yang diajarkan</label>
+          <div data-teacher-subject-options>
+            <p class="muted small">Memuat mata pelajaran...</p>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Simpan profil</button>
+      </form>
+    </section>
+  </div>
+</main>
+</body>
+</html>
+```
